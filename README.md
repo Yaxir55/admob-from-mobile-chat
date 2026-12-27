@@ -1,4 +1,4 @@
-# AdMob from chat
+# AdMob from Mobile Chat
 
 Run AdMob mediation from a chat with an AI assistant, with your computer switched off.
 
