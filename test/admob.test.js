@@ -62,6 +62,7 @@ function fetch(url, o) {
     assert.equal(mask.length, Object.keys(b.mediationGroupLines).length);
     for (const k in b.mediationGroupLines) { const L = b.mediationGroupLines[k], old = g.mediationGroupLines[k]; assert(mask.some(x => x.startsWith(`mediationGroupLines["${k}"]`))); if (old) old.state = L.state; else g.mediationGroupLines[++id] = L; }
   }
+  if (mode === 'part') { delete groups[groups.length - 1].mediationGroupLines[-1]; throw new Error('timeout'); }
   if (mode === 'lost') throw new Error('timeout');
   return reply(200, {});
 }
@@ -118,6 +119,7 @@ reset(); fails(run('ADDFLOORS', '500', { add: [2] }, during('refuse')), /Permiss
 reset(); fails(run('ADDFLOORS', '500', { add: [2] }, during('nolog')), /sheet full/); assert.equal(writes.length, 0);
 reset(); i = run('REMOVEFLOORS', '500', { remove: [5] }); fails(i, /made here/);
 reset(); i = run('COPY', '500', { countries: ['US'], name: 'US' }, during('lost')); assert.equal(row(i)[1], 'DONE');
+reset(); i = run('COPY', '500', { countries: ['US'], name: 'US' }, during('part')); assert.equal(row(i)[1], 'UNSURE', row(i)[7]);
 reset(); i = run('ADDFLOORS', '500', { add: [2] }, during('nopatch')); fails(i, /group was not changed: .*bad line/s); assert.equal(wf.length, 2); mode = ''; writes = []; i = run('ADDFLOORS', '500', { add: [2] }); assert.equal(row(i)[1], 'DONE', row(i)[7]); assert.equal(wf.length, 2); ok('refused, lost answer, log not writable: reported correctly; a retry uses the ad units that exist');
 reset(); i = run('ADDFLOORS', '500', { add: [2] }, during('short')); assert.equal(row(i)[1], 'DONE', row(i)[7]); for (const L of Object.values(groups[0].mediationGroupLines).filter(L => L.displayName.startsWith('CHAT_'))) for (const m of Object.values(L.adUnitMappings)) assert(maps.some(x => x.name === m));
 reset(); i = run('ADDFLOORS', '500', { add: [2] }, during('nomap')); fails(i, /no mapping yet/);
