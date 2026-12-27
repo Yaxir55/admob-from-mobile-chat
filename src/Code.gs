@@ -287,10 +287,13 @@ function amMakeUnits_(p) {
 
 function amIsDone_(p) {
   var all = amLoad_();
-  if (p.job === 'COPY') return all.groups.some(function (g) {
-    return g.displayName === p.body.displayName && g.state === 'ENABLED' && (g.targeting.targetedRegionCodes || []).slice().sort().join() === p.body.targeting.targetedRegionCodes.join() &&
-      amLines_(g).length === Object.keys(p.body.mediationGroupLines).length;
-  });
+  if (p.job === 'COPY') {
+    var same = all.every.filter(function (g) { return g.displayName === p.body.displayName; });
+    if (!same.length) return false;
+    // A group with the name but with other contents is neither done nor unchanged.
+    return same.some(function (g) { return g.state === 'ENABLED' && (g.targeting.targetedRegionCodes || []).slice().sort().join() === p.body.targeting.targetedRegionCodes.join() &&
+      amLines_(g).length === Object.keys(p.body.mediationGroupLines).length; }) || null;
+  }
   var lines = amLines_(amGroup_(all, p.group)).filter(amIsFloor_);
   return p.lines.every(function (L) {
     var on = lines.some(function (x) { return x.displayName === L.name && amUsd_(x.cpmMicros) === L.price; });
@@ -331,7 +334,7 @@ function amFill_(name, head, rows) {
 
 /* The Requests tab, only if nobody but the owner can edit the sheet.
    Anyone who can edit the sheet can also edit this script, which runs with the owner's access, so locking the tab alone is not enough.
-   Google does not list people who come in through a shared link here, so never share this sheet by link. */
+   People who come in through a shared link are not in this list, so never share this sheet by link. */
 function amRequests_(who) {
   if (SpreadsheetApp.getActive().getEditors().some(function (u) { return u.getEmail().toLowerCase() !== who; })) throw new Error('Other people can edit this sheet, and so this script. Remove them first');
   var sh = amTab_('Requests', AM_REQ_HEAD), lock = sh.getProtections(SpreadsheetApp.ProtectionType.SHEET)[0];
