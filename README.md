@@ -16,14 +16,14 @@ There is no server and no API key to store. The script runs in your Google accou
 - **Suggest:** floors for a group, worked out from your own country prices.
 - **Copy** a group with its lines to the countries you choose.
 - **Add floors** beside the live ones, each with its own AdMob waterfall ad unit.
-- **Switch off** floors that it added. It knows them by their exact name and price, and leaves other lines alone.
+- **Switch off** floors that it added. It knows them by their exact name and price, and leaves other lines alone. Floors in a copied group keep the old name, so switch those off in AdMob.
 
 ## What protects your account
 
 - Only the one app that you write in the code can be changed.
 - Each change is planned first, and applied only after a row is marked `APPROVED`. Each row runs once.
 - If AdMob no longer gives the same plan, nothing is changed.
-- The sheet must belong to you alone. If Google lists another editor, or the Requests tab is not locked, the script stops. Never share the sheet by link: anyone who can edit it can also edit the script, which runs with your access, and Google does not tell the script about shared links.
+- The sheet must belong to you alone. If Google lists another editor, or the Requests tab is not locked, the script stops. Never share the sheet by link: anyone who can edit it can also edit the script, which runs with your access, and this script does not check for shared links.
 - There is a limit on changes a day, on floors in one change, and on the price of a floor.
 - Each change is written to a Log tab first, and read back from AdMob afterwards.
 
